@@ -1,0 +1,31 @@
+
+<div class="container-fluid px-4 mt-4">
+    
+    <h2>Our latest collection</h2>
+    <div class="d-flex mt-4 mb-4 justify-content-between">
+        <div class="input-group w-25">
+            <!-- passing the event using (keyup) for dynamic filtering -->
+            <input type="text" (keyup)="applyFilter($event)" class="form-control" placeholder="Search...">
+            <button class="btn btn-success">Search</button>
+        </div>
+        <!-- passing the select value using #sortSelect template ref variable -->
+        <select #sortSelect class="form-select w-25" (change)="sortProducts(sortSelect.value)">
+            <option selected>Open this select menu</option>
+            <option value="priceLowToHigh">Low to High</option>
+            <option value="priceHighToLow">High to Low</option>
+        </select>
+    </div>
+        
+    <div class="row">
+        <div *ngFor="let product of filteredProducts" class="col-lg-2 col-md-3 col-sm-6 mb-4">
+            <div class="card" (click)="addToCart(product)">
+                <img src="assets/Product_Images/{{product.image_url}}" class="card-img-top" alt="{{product.image_url}}">
+                <div class="card-body text-center">
+                    <p class="card-text">{{ product.name }}</p>
+                    <small><b>{{ product.price | currency: 'USD' }}</b></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

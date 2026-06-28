@@ -1,0 +1,34 @@
+<div class="container-sm">
+    <h1>Your cart</h1>
+
+    <ol class="list-group" *ngFor="let item of cartItems">
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+                <div class="fw-bold"> {{ item.name }} </div>
+                {{ item.price| currency:'USD' }}
+            </div>
+        </li>
+    </ol>
+
+    <ol class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+            <div class="ms-2 me-auto">
+                <span class="price"> Total (USD):  </span>
+                <span>{{ totalPrice | currency:'USD' }}</span>
+            </div>
+        </li>
+    </ol>
+
+    <ol class="list-group">
+        <div class="list-group-item d-flex justify-content-end">
+            <button class="btn btn-danger" (click)="clearCart()">Clear Cart</button>
+        </div>
+    </ol>
+
+    <ol class="list-group">
+        <div class="list-group-item d-flex justify-content-end">
+            <button class="btn btn-info" (click)="checkOut()">Check-Out</button>
+        </div>
+    </ol>
+
+</div>
